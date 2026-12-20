@@ -1,0 +1,121 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+  position: fixed;
+  inset: 0;
+  touch-action: none;
+  font-family: "Helvetica Neue", Helvetica, Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "PingFang SC", sans-serif;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  background: #000;
+}
+
+#frame {
+  position: relative;
+  height: 100%;
+  width: min(100%, calc(100vh * 0.62));
+  width: min(100%, calc(100dvh * 0.62));
+  touch-action: none;
+}
+
+#game {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #000;
+}
+
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  padding:
+    calc(14px + env(safe-area-inset-top))
+    18px
+    0
+    16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+#pause {
+  pointer-events: auto;
+  appearance: none;
+  border: 0;
+  margin: 0;
+  background: rgba(48, 48, 48, 0.94);
+  color: #f3f3f3;
+  font: 500 15px/1 "Hiragino Sans", "Hiragino Kaku Gothic ProN", "PingFang SC", sans-serif;
+  letter-spacing: 0.06em;
+  padding: 11px 14px;
+  border-radius: 10px;
+  min-width: 58px;
+}
+
+#scoreblock {
+  text-align: right;
+  color: #fff;
+  padding-top: 2px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.85);
+}
+
+.count {
+  font-weight: 300;
+  font-size: 8.4vh;
+  letter-spacing: -0.045em;
+  line-height: 0.8;
+}
+
+.hon {
+  font-weight: 400;
+  font-size: 0.28em;
+  letter-spacing: 0;
+  margin-left: 0.12em;
+  position: relative;
+  top: -1.15em;
+}
+
+.mm {
+  margin-top: 0.35em;
+  font-weight: 400;
+  font-size: 2.15vh;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+#hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(26px + env(safe-area-inset-bottom));
+  margin: 0;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 14px;
+  letter-spacing: 0.22em;
+  font-weight: 400;
+  pointer-events: none;
+}
+
+#hint[hidden] {
+  display: none;
+}
