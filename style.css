@@ -134,3 +134,37 @@ body {
 #hint[hidden] {
   display: none;
 }
+
+#gameover {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  /* Lettering inside the file is about an inch tall on a phone. */
+  width: min(114%, 444px);
+  height: auto;
+  transform: translate(-50%, -50%) scale(0.55);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#gameover.show {
+  visibility: visible;
+  animation: gameover-pop 0.46s cubic-bezier(0.16, 0.9, 0.28, 1.15) forwards;
+}
+
+@keyframes gameover-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  68% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}

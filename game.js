@@ -17,6 +17,7 @@
   const mmEl = document.getElementById("mm");
   const pauseBtn = document.getElementById("pause");
   const hintEl = document.getElementById("hint");
+  const gameOverEl = document.getElementById("gameover");
 
   let vW = 460;
   let cssW = 1;
@@ -124,6 +125,16 @@
     hintEl.hidden = false;
   }
 
+  function showGameOver() {
+    gameOverEl.classList.remove("show");
+    void gameOverEl.offsetWidth;
+    gameOverEl.classList.add("show");
+  }
+
+  function hideGameOver() {
+    gameOverEl.classList.remove("show");
+  }
+
   function reset(holdingAlready) {
     state = holdingAlready ? "playing" : "ready";
     score = 0;
@@ -136,6 +147,7 @@
     canRestart = false;
     if (state === "ready") showHint("tap to start");
     else hintEl.hidden = true;
+    hideGameOver();
     pauseBtn.textContent = "停止";
     head = { x: 0, y: 430 };
     lastCy = head.y;
@@ -204,6 +216,7 @@
     state = "dead";
     canRestart = pointers.size === 0;
     showHint("tap");
+    showGameOver();
     burst(x, y);
     if (navigator.vibrate) navigator.vibrate(28);
   }
