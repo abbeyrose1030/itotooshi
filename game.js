@@ -21,7 +21,7 @@
   let cssH = 1;
   let dpr = 1;
 
-  let state = "playing";
+  let state = "ready";
   let head = { x: 0, y: 460 };
   let vy = 0;
   let score = 0;
@@ -117,8 +117,13 @@
     };
   }
 
+  function showHint(text) {
+    hintEl.textContent = text;
+    hintEl.hidden = false;
+  }
+
   function reset(holdingAlready) {
-    state = "playing";
+    state = holdingAlready ? "playing" : "ready";
     score = 0;
     vy = 0;
     shake = 0;
@@ -127,7 +132,8 @@
     needles = [];
     needleIndex = 0;
     canRestart = false;
-    hintEl.hidden = true;
+    if (state === "ready") showHint("tap to start");
+    else hintEl.hidden = true;
     pauseBtn.textContent = "停止";
     head = { x: 0, y: 430 };
     lastCy = head.y;
@@ -195,7 +201,7 @@
     points.push({ x, y });
     state = "dead";
     canRestart = pointers.size === 0;
-    hintEl.hidden = false;
+    showHint("tap");
     burst(x, y);
     if (navigator.vibrate) navigator.vibrate(28);
   }
@@ -463,6 +469,13 @@
       /* The pointer can already be gone by the time this runs. */
     }
     pointers.add(e.pointerId);
+    if (state === "ready") {
+      state = "playing";
+      hintEl.hidden = true;
+      lastTime = performance.now();
+      accum = 0;
+      return;
+    }
     restartIfArmed();
   });
 
@@ -500,6 +513,12 @@
   document.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
   document.addEventListener("gesturestart", (e) => e.preventDefault());
   document.addEventListener("contextmenu", (e) => e.preventDefault());
+  document.addEventListener("selectstart", (e) => e.preventDefault());
+  document.addEventListener("dragstart", (e) => e.preventDefault());
+  document.addEventListener("selectionchange", () => {
+    const sel = document.getSelection();
+    if (sel && sel.rangeCount) sel.removeAllRanges();
+  });
 
   window.addEventListener("resize", layout);
   if (window.visualViewport) {
