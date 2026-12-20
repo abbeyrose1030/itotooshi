@@ -1,7 +1,9 @@
 (() => {
   const VIRTUAL_H = 1000;
   const MAX_VY = 200;
+  const MAX_VY_UP = 300;
   const RESPONSE = 12.5;
+  const RESPONSE_UP = 24;
   const HEAD_RATIO = 0.57;
   const THREAD_WIDTH = 2.35;
   const THREAD_R = THREAD_WIDTH / 2;
@@ -214,8 +216,10 @@
   function step(dt) {
     const prevX = head.x;
     const prevY = head.y;
-    const target = pointers.size > 0 ? -MAX_VY : MAX_VY;
-    vy += (target - vy) * (1 - Math.exp(-RESPONSE * dt));
+    const rising = pointers.size > 0;
+    const target = rising ? -MAX_VY_UP : MAX_VY;
+    const response = rising ? RESPONSE_UP : RESPONSE;
+    vy += (target - vy) * (1 - Math.exp(-response * dt));
     const vx = scrollSpeed(score);
     head.x += vx * dt;
     head.y += vy * dt;
@@ -510,6 +514,15 @@
     }
   });
 
+  // iOS starts a text selection on touchstart. user-select: none does not stop the highlight.
+  function suppressTextTouch(e) {
+    e.preventDefault();
+    const sel = document.getSelection();
+    if (sel && sel.rangeCount) sel.removeAllRanges();
+  }
+
+  document.addEventListener("touchstart", suppressTextTouch, { capture: true, passive: false });
+  document.addEventListener("touchend", suppressTextTouch, { capture: true, passive: false });
   document.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
   document.addEventListener("gesturestart", (e) => e.preventDefault());
   document.addEventListener("contextmenu", (e) => e.preventDefault());

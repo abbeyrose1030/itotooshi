@@ -2,9 +2,15 @@
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
-  -webkit-user-select: none;
-  user-select: none;
+  -webkit-user-select: none !important;
+  user-select: none !important;
   -webkit-user-drag: none;
+}
+
+*::selection,
+*::-moz-selection {
+  background: transparent;
+  color: inherit;
 }
 
 html,
@@ -71,6 +77,9 @@ body {
   padding: 11px 14px;
   border-radius: 10px;
   min-width: 58px;
+  touch-action: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 #scoreblock {
