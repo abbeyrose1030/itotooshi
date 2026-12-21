@@ -1,9 +1,10 @@
 (() => {
   const VIRTUAL_H = 1000;
-  const MAX_VY = 200;
+  const MAX_VY = 270;
   const MAX_VY_UP = 300;
-  const RESPONSE = 12.5;
+  const RESPONSE = 22;
   const RESPONSE_UP = 24;
+  const NEEDLE_REACH = 200;
   const HEAD_RATIO = 0.57;
   const THREAD_WIDTH = 2.35;
   const THREAD_R = THREAD_WIDTH / 2;
@@ -168,7 +169,7 @@
       const seconds = needles.length
         ? gapSeconds(Math.max(0, needleIndex - 1))
         : Math.max(0.4, (spawnX - head.x) / scrollSpeed(score));
-      const n = makeNeedle(spawnX, needleIndex, lastCy, MAX_VY * seconds * 0.78);
+      const n = makeNeedle(spawnX, needleIndex, lastCy, NEEDLE_REACH * seconds * 0.78);
       needles.push(n);
       lastCy = n.cy;
       spawnX += gapDistance(needleIndex);
