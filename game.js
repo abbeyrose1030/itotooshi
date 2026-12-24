@@ -21,7 +21,7 @@
   const gameOverEl = document.getElementById("gameover");
   const mountains = new Image();
   mountains.src = "MOUNTAINS.png";
-  const MOUNTAIN_ALPHA = 0.8;
+  const MOUNTAIN_ALPHA = 0.08;
   const MOUNTAIN_PARALLAX = 0.4;
 
   let vW = 460;
