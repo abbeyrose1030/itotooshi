@@ -19,6 +19,10 @@
   const pauseBtn = document.getElementById("pause");
   const hintEl = document.getElementById("hint");
   const gameOverEl = document.getElementById("gameover");
+  const mountains = new Image();
+  mountains.src = "MOUNTAINS.png";
+  const MOUNTAIN_ALPHA = 0.8;
+  const MOUNTAIN_PARALLAX = 0.4;
 
   let vW = 460;
   let cssW = 1;
@@ -409,6 +413,33 @@
     ctx.stroke();
   }
 
+  function drawMountains(camX) {
+    if (!mountains.complete || !mountains.naturalWidth) return;
+    // The first column does not continue the right edge. Dropping it lets the strip loop cleanly.
+    const srcX = 1;
+    const srcW = mountains.naturalWidth - srcX;
+    const drawH = VIRTUAL_H;
+    const drawW = srcW * (drawH / mountains.naturalHeight);
+    let offset = (camX * MOUNTAIN_PARALLAX) % drawW;
+    if (offset < 0) offset += drawW;
+    ctx.save();
+    ctx.globalAlpha = MOUNTAIN_ALPHA;
+    for (let x = -offset; x < vW; x += drawW) {
+      ctx.drawImage(
+        mountains,
+        srcX,
+        0,
+        srcW,
+        mountains.naturalHeight,
+        x,
+        0,
+        drawW + 0.6,
+        drawH
+      );
+    }
+    ctx.restore();
+  }
+
   function draw() {
     const camX = head.x - vW * HEAD_RATIO;
     ctx.setTransform(dpr * (cssH / VIRTUAL_H), 0, 0, dpr * (cssH / VIRTUAL_H), 0, 0);
@@ -419,6 +450,8 @@
     if (shake > 0) {
       ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
     }
+
+    drawMountains(camX);
 
     for (let i = 0; i < needles.length; i++) drawNeedle(needles[i], camX);
 
