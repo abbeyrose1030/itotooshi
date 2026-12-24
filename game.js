@@ -418,24 +418,34 @@
     // The first column does not continue the right edge. Dropping it lets the strip loop cleanly.
     const srcX = 1;
     const srcW = mountains.naturalWidth - srcX;
-    const drawH = VIRTUAL_H;
-    const drawW = srcW * (drawH / mountains.naturalHeight);
-    let offset = (camX * MOUNTAIN_PARALLAX) % drawW;
-    if (offset < 0) offset += drawW;
+    const srcH = mountains.naturalHeight;
+    const scale = srcH / VIRTUAL_H;
+    const px = dpr * (cssH / VIRTUAL_H);
+    const scroll = Math.round(camX * MOUNTAIN_PARALLAX * px) / px;
+    let srcOffset = (scroll * scale) % srcW;
+    if (srcOffset < 0) srcOffset += srcW;
+
     ctx.save();
     ctx.globalAlpha = MOUNTAIN_ALPHA;
-    for (let x = -offset; x < vW; x += drawW) {
+    let destX = 0;
+    let sx = srcOffset;
+    while (destX < vW) {
+      const srcTake = Math.min(srcW - sx, (vW - destX) * scale);
+      const destTake = srcTake / scale;
+      if (srcTake <= 0 || destTake <= 0) break;
       ctx.drawImage(
         mountains,
-        srcX,
+        srcX + sx,
         0,
-        srcW,
-        mountains.naturalHeight,
-        x,
+        srcTake,
+        srcH,
+        destX,
         0,
-        drawW + 0.6,
-        drawH
+        destTake,
+        VIRTUAL_H
       );
+      destX += destTake;
+      sx = 0;
     }
     ctx.restore();
   }
