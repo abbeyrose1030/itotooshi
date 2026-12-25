@@ -107,7 +107,7 @@
       lo = Math.max(minCy, mid - 15);
       hi = Math.min(maxCy, mid + 15);
     }
-    const cy = lo + Math.random() * (hi - lo);
+    const cy = Math.max(minCy, lo + Math.random() * (hi - lo) - VIRTUAL_H * 0.1);
     return {
       x,
       cy,
